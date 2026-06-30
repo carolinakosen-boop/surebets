@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Surebets — Painel</title>
+<style>
+  :root {
+    --bg: #0f1623;
+    --panel: #182234;
+    --panel-2: #1f2c42;
+    --line: #2b3a52;
+    --text: #e8eef6;
+    --muted: #93a4bd;
+    --green: #2ecc71;
+    --green-dk: #27ae60;
+    --accent: #3b82f6;
+    --danger: #e74c3c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  a { color: var(--accent); }
+  .hidden { display: none !important; }
+
+  /* Login */
+  #login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .login-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .login-card h1 { margin: 0 0 4px; font-size: 24px; }
+  .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+  .login-card input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: #062012;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--green-dk); }
+  .btn.secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    width: auto;
+    padding: 8px 14px;
+    font-weight: 600;
+  }
+  .error { color: var(--danger); font-size: 13px; margin: 6px 0 0; min-height: 18px; }
+
+  /* App */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  header h1 { margin: 0; font-size: 20px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  .banner {
+    background: #3a2d12;
+    border: 1px solid #6b5418;
+    color: #ffd479;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 20px;
+    flex: 1;
+    min-width: 150px;
+  }
+  .stat .v { font-size: 26px; font-weight: 800; }
+  .stat .l { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+  .toolbar label { color: var(--muted); font-size: 14px; }
+  .toolbar input {
+    width: 120px; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+  }
+  .muted { color: var(--muted); font-size: 13px; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .event { font-size: 17px; font-weight: 700; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .profit {
+    background: var(--green);
+    color: #062012;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 30px 0; }
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form class="login-card" id="loginForm">
+    <h1>Surebets</h1>
+    <p>Acesso restrito. Informe a senha para continuar.</p>
+    <input type="password" id="password" placeholder="Senha" autocomplete="current-password" />
+    <button class="btn" type="submit" id="loginBtn">Entrar</button>
+    <p class="error" id="loginError"></p>
+  </form>
+</section>
+
+<main id="app" class="hidden">
+  <header>
+    <h1>Surebets</h1>
+    <button class="btn secondary" id="logoutBtn">Sair</button>
+  </header>
+  <div class="wrap">
+    <div class="banner hidden" id="demoBanner">
+      Modo demonstração: exibindo dados de exemplo (nenhuma chave de API configurada).
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="statTotal">–</div><div class="l">Surebets ativas</div></div>
+      <div class="stat"><div class="v" id="statProfit">–</div><div class="l">Maior lucro garantido</div></div>
+      <div class="stat"><div class="v" id="statSports">–</div><div class="l">Esportes</div></div>
+    </div>
+    <div class="toolbar">
+      <label for="stake">Investimento total (R$):</label>
+      <input type="number" id="stake" value="100" min="1" step="10" />
+      <span class="muted" id="updatedAt"></span>
+    </div>
+    <div id="list"></div>
+  </div>
+  <footer>Surebets &middot; {{ year }} &middot; Apostas envolvem risco. Confira odds e regras na casa antes de apostar.</footer>
+</main>
+
+<script>
+const STORAGE_KEY = "surebets_pw";
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+
+async function deriveKey(password, salt, iterations) {
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey(
+    "raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+}
+
+async function decryptPayload(envelope, password) {
+  const salt = b64ToBytes(envelope.salt);
+  const iv = b64ToBytes(envelope.iv);
+  const ct = b64ToBytes(envelope.ct);
+  const key = await deriveKey(password, salt, envelope.iterations);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+let DATA = null;
+
+function fmtMoney(v) {
+  return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+
+function render() {
+  if (!DATA) return;
+  const stake = Math.max(1, Number(document.getElementById("stake").value) || 100);
+  document.getElementById("statTotal").textContent = DATA.stats.total;
+  document.getElementById("statProfit").textContent = DATA.stats.best_profit_pct.toFixed(2) + "%";
+  document.getElementById("statSports").textContent = DATA.stats.num_sports;
+  document.getElementById("updatedAt").textContent = "Atualizado: " + DATA.updated_at;
+  document.getElementById("demoBanner").classList.toggle("hidden", !DATA.demo);
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  if (!DATA.surebets.length) {
+    list.innerHTML = '<div class="empty">Nenhuma surebet no momento. O painel atualiza automaticamente.</div>';
+    return;
+  }
+
+  for (const s of DATA.surebets) {
+    const profit = (stake * s.profit_pct / 100);
+    const rows = s.outcomes.map(o => {
+      const bet = stake * o.stake_pct / 100;
+      return `<tr>
+        <td>${o.name}</td>
+        <td>${o.bookmaker}</td>
+        <td class="num">${o.odd.toFixed(2)}</td>
+        <td class="num">${o.stake_pct.toFixed(1)}%</td>
+        <td class="num">${fmtMoney(bet)}</td>
+      </tr>`;
+    }).join("");
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top">
+        <div>
+          <div class="event">${s.event}</div>
+          <div class="sub">${s.sport} &middot; ${s.market.toUpperCase()} &middot; ${fmtDate(s.commence_time)} &middot; ${s.num_bookmakers} casas</div>
+        </div>
+        <div class="profit">+${s.profit_pct.toFixed(2)}%</div>
+      </div>
+      <table>
+        <thead><tr><th>Resultado</th><th>Casa</th><th class="num">Odd</th><th class="num">Stake</th><th class="num">Apostar</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="sub" style="margin-top:10px">Lucro garantido: <strong style="color:var(--green)">${fmtMoney(profit)}</strong> sobre ${fmtMoney(stake)}</div>
+    `;
+    list.appendChild(card);
+  }
+}
+
+async function loadWithPassword(password) {
+  const resp = await fetch("data.enc.json", { cache: "no-store" });
+  if (!resp.ok) throw new Error("Não foi possível carregar os dados.");
+  const envelope = await resp.json();
+  DATA = await decryptPayload(envelope, password);
+}
+
+function showApp() {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  render();
+}
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = document.getElementById("loginError");
+  const btn = document.getElementById("loginBtn");
+  const pw = document.getElementById("password").value;
+  err.textContent = "";
+  btn.disabled = true;
+  btn.textContent = "Entrando...";
+  try {
+    await loadWithPassword(pw);
+    sessionStorage.setItem(STORAGE_KEY, pw);
+    showApp();
+  } catch (ex) {
+    err.textContent = "Senha incorreta ou dados indisponíveis.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Entrar";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  sessionStorage.removeItem(STORAGE_KEY);
+  DATA = null;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value = "";
+});
+
+document.getElementById("stake").addEventListener("input", render);
+
+(async () => {
+  const saved = sessionStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      await loadWithPassword(saved);
+      showApp();
+    } catch (ex) {
+      sessionStorage.removeItem(STORAGE_KEY);
+    }
+  }
+})();
+</script>
+</body>
+</html>
