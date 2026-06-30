@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+.DS_Store
+
+# Plaintext surebets/odds are never published — only the encrypted payload in docs/
+data/*.json
