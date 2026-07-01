@@ -7,9 +7,9 @@
 <title>Surebets — Painel</title>
 <style>
   :root {
-    --bg: #0f1623; --panel: #182234; --panel-2: #1f2c42; --line: #2b3a52;
-    --text: #e8eef6; --muted: #93a4bd; --green: #2ecc71; --green-dk: #27ae60;
-    --accent: #3b82f6; --danger: #e74c3c; --warn: #ffd479;
+    --bg: #0a0a0c; --panel: #141317; --panel-2: #1d1b21; --line: #2c2930;
+    --text: #f3f3f5; --muted: #9b9ba6; --green: #2ecc71; --green-dk: #27ae60;
+    --red: #e11d2a; --red-dk: #b3121f; --accent: #e11d2a; --danger: #ff5a5f; --warn: #ffd479;
   }
   * { box-sizing: border-box; }
   body {
@@ -31,11 +31,11 @@
     background: var(--panel-2); color: var(--text); font-size: 15px; margin-bottom: 12px;
   }
   .btn {
-    padding: 12px 14px; border: none; border-radius: 10px; background: var(--green);
-    color: #062012; font-weight: 700; font-size: 15px; cursor: pointer;
+    padding: 12px 14px; border: none; border-radius: 10px; background: var(--red);
+    color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
   }
   .btn.block { width: 100%; }
-  .btn:hover { background: var(--green-dk); }
+  .btn:hover { background: var(--red-dk); }
   .btn.secondary {
     background: transparent; color: var(--muted); border: 1px solid var(--line);
     padding: 8px 14px; font-weight: 600;
@@ -50,8 +50,8 @@
   header h1 { margin: 0; font-size: 20px; }
   .live { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
-  .dot.on { background: var(--green); box-shadow: 0 0 0 0 rgba(46,204,113,0.6); animation: pulse 1.6s infinite; }
-  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(46,204,113,0.5);} 70%{box-shadow:0 0 0 8px rgba(46,204,113,0);} 100%{box-shadow:0 0 0 0 rgba(46,204,113,0);} }
+  .dot.on { background: var(--red); box-shadow: 0 0 0 0 rgba(225,29,42,0.6); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(225,29,42,0.5);} 70%{box-shadow:0 0 0 8px rgba(225,29,42,0);} 100%{box-shadow:0 0 0 0 rgba(225,29,42,0);} }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 22px 24px 40px; }
 
   .banner { padding: 10px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 16px; }
@@ -81,6 +81,8 @@
   .event { font-size: 17px; font-weight: 700; }
   .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
   .profit { background: var(--green); color: #062012; font-weight: 800; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+  .card { border-left: 3px solid var(--red); }
+  header { border-bottom: 1px solid var(--red); }
   table { width: 100%; border-collapse: collapse; margin-top: 14px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
   th { color: var(--muted); font-weight: 600; }
