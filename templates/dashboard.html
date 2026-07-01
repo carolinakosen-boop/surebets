@@ -7,138 +7,80 @@
 <title>Surebets — Painel</title>
 <style>
   :root {
-    --bg: #0f1623;
-    --panel: #182234;
-    --panel-2: #1f2c42;
-    --line: #2b3a52;
-    --text: #e8eef6;
-    --muted: #93a4bd;
-    --green: #2ecc71;
-    --green-dk: #27ae60;
-    --accent: #3b82f6;
-    --danger: #e74c3c;
+    --bg: #0f1623; --panel: #182234; --panel-2: #1f2c42; --line: #2b3a52;
+    --text: #e8eef6; --muted: #93a4bd; --green: #2ecc71; --green-dk: #27ae60;
+    --accent: #3b82f6; --danger: #e74c3c; --warn: #ffd479;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
+    margin: 0; background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
   }
   a { color: var(--accent); }
   .hidden { display: none !important; }
 
-  /* Login */
-  #login {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
+  #login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .login-card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 32px;
-    width: 100%;
-    max-width: 360px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 32px; width: 100%; max-width: 360px; box-shadow: 0 16px 40px rgba(0,0,0,0.4);
   }
   .login-card h1 { margin: 0 0 4px; font-size: 24px; }
   .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
   .login-card input {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--text);
-    font-size: 15px;
-    margin-bottom: 12px;
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--text); font-size: 15px; margin-bottom: 12px;
   }
   .btn {
-    width: 100%;
-    padding: 12px 14px;
-    border: none;
-    border-radius: 10px;
-    background: var(--green);
-    color: #062012;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
+    padding: 12px 14px; border: none; border-radius: 10px; background: var(--green);
+    color: #062012; font-weight: 700; font-size: 15px; cursor: pointer;
   }
+  .btn.block { width: 100%; }
   .btn:hover { background: var(--green-dk); }
   .btn.secondary {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--line);
-    width: auto;
-    padding: 8px 14px;
-    font-weight: 600;
+    background: transparent; color: var(--muted); border: 1px solid var(--line);
+    padding: 8px 14px; font-weight: 600;
   }
   .error { color: var(--danger); font-size: 13px; margin: 6px 0 0; min-height: 18px; }
 
-  /* App */
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 24px;
-    border-bottom: 1px solid var(--line);
-    background: var(--panel);
-    position: sticky;
-    top: 0;
-    z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel);
+    position: sticky; top: 0; z-index: 5; flex-wrap: wrap;
   }
   header h1 { margin: 0; font-size: 20px; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
-  .banner {
-    background: #3a2d12;
-    border: 1px solid #6b5418;
-    color: #ffd479;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 14px;
-    margin-bottom: 18px;
+  .live { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+  .dot.on { background: var(--green); box-shadow: 0 0 0 0 rgba(46,204,113,0.6); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(46,204,113,0.5);} 70%{box-shadow:0 0 0 8px rgba(46,204,113,0);} 100%{box-shadow:0 0 0 0 rgba(46,204,113,0);} }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 22px 24px 40px; }
+
+  .banner { padding: 10px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 16px; }
+  .banner.warn { background: #3a2d12; border: 1px solid #6b5418; color: var(--warn); }
+  .banner.err { background: #3a1717; border: 1px solid #7a2b2b; color: #ff9d9d; }
+
+  .stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; flex: 1; min-width: 140px; }
+  .stat .v { font-size: 24px; font-weight: 800; }
+  .stat .l { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  .controls {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 18px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
   }
-  .stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
-  .stat {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px 20px;
-    flex: 1;
-    min-width: 150px;
+  .controls label { color: var(--muted); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .controls input[type="number"] {
+    width: 80px; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--text);
   }
-  .stat .v { font-size: 26px; font-weight: 800; }
-  .stat .l { color: var(--muted); font-size: 13px; margin-top: 2px; }
-  .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
-  .toolbar label { color: var(--muted); font-size: 14px; }
-  .toolbar input {
-    width: 120px; padding: 8px 10px; border-radius: 8px;
-    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
-  }
+  .sports { display: flex; gap: 12px; flex-wrap: wrap; }
+  .sports label { background: var(--panel-2); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); cursor: pointer; }
   .muted { color: var(--muted); font-size: 13px; }
 
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px;
-    margin-bottom: 14px;
-  }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
   .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .event { font-size: 17px; font-weight: 700; }
   .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
-  .profit {
-    background: var(--green);
-    color: #062012;
-    font-weight: 800;
-    padding: 6px 12px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
+  .profit { background: var(--green); color: #062012; font-weight: 800; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
   table { width: 100%; border-collapse: collapse; margin-top: 14px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
   th { color: var(--muted); font-weight: 600; }
@@ -154,7 +96,7 @@
     <h1>Surebets</h1>
     <p>Acesso restrito. Informe a senha para continuar.</p>
     <input type="password" id="password" placeholder="Senha" autocomplete="current-password" />
-    <button class="btn" type="submit" id="loginBtn">Entrar</button>
+    <button class="btn block" type="submit" id="loginBtn">Entrar</button>
     <p class="error" id="loginError"></p>
   </form>
 </section>
@@ -162,133 +104,273 @@
 <main id="app" class="hidden">
   <header>
     <h1>Surebets</h1>
+    <span class="live"><span class="dot" id="liveDot"></span><span id="liveText">parado</span></span>
+    <span style="flex:1"></span>
     <button class="btn secondary" id="logoutBtn">Sair</button>
   </header>
   <div class="wrap">
-    <div class="banner hidden" id="demoBanner">
-      Modo demonstração: exibindo dados de exemplo (nenhuma chave de API configurada).
+    <div class="banner warn hidden" id="demoBanner">
+      Modo demonstração: nenhuma chave de API configurada. Configure o secret THE_ODDS_API_KEY para dados ao vivo.
     </div>
+    <div class="banner err hidden" id="errBanner"></div>
+
     <div class="stats">
-      <div class="stat"><div class="v" id="statTotal">–</div><div class="l">Surebets ativas</div></div>
-      <div class="stat"><div class="v" id="statProfit">–</div><div class="l">Maior lucro garantido</div></div>
-      <div class="stat"><div class="v" id="statSports">–</div><div class="l">Esportes</div></div>
+      <div class="stat"><div class="v" id="statTotal">–</div><div class="l">Surebets agora</div></div>
+      <div class="stat"><div class="v" id="statProfit">–</div><div class="l">Maior lucro</div></div>
+      <div class="stat"><div class="v" id="statRemaining">–</div><div class="l">Requisições restantes (mês)</div></div>
+      <div class="stat"><div class="v" id="statUpdated">–</div><div class="l">Última atualização</div></div>
     </div>
-    <div class="toolbar">
-      <label for="stake">Investimento total (R$):</label>
-      <input type="number" id="stake" value="100" min="1" step="10" />
-      <span class="muted" id="updatedAt"></span>
+
+    <div class="controls">
+      <label>Atualizar a cada
+        <input type="number" id="interval" min="3" max="300" step="1" value="10" /> s
+      </label>
+      <label><input type="checkbox" id="autoToggle" checked /> Automático</label>
+      <button class="btn secondary" id="refreshNow">Atualizar agora</button>
+      <label>Investimento (R$)
+        <input type="number" id="stake" min="1" step="10" value="100" />
+      </label>
     </div>
-    <div id="list"></div>
+
+    <div class="controls" id="sportsBox">
+      <span class="muted">Esportes:</span>
+      <div class="sports" id="sports"></div>
+    </div>
+
+    <div id="list"><div class="empty">Aguardando primeira atualização…</div></div>
   </div>
   <footer>Surebets &middot; {{ year }} &middot; Apostas envolvem risco. Confira odds e regras na casa antes de apostar.</footer>
 </main>
 
 <script>
 const STORAGE_KEY = "surebets_pw";
+let CONFIG = null;
+const state = { surebets: [], remaining: null, updatedAt: null, polling: false, timer: null, lastError: null };
 
+/* ---------- crypto (mirror of scripts/crypto_box.py) ---------- */
 function b64ToBytes(b64) {
-  const bin = atob(b64);
-  const arr = new Uint8Array(bin.length);
+  const bin = atob(b64); const arr = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
   return arr;
 }
-
 async function deriveKey(password, salt, iterations) {
-  const enc = new TextEncoder();
   const baseKey = await crypto.subtle.importKey(
-    "raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]
+    "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]
   );
   return crypto.subtle.deriveKey(
     { name: "PBKDF2", salt: salt, iterations: iterations, hash: "SHA-256" },
-    baseKey,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["decrypt"]
+    baseKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
   );
 }
-
 async function decryptPayload(envelope, password) {
-  const salt = b64ToBytes(envelope.salt);
-  const iv = b64ToBytes(envelope.iv);
-  const ct = b64ToBytes(envelope.ct);
-  const key = await deriveKey(password, salt, envelope.iterations);
-  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct);
+  const key = await deriveKey(password, b64ToBytes(envelope.salt), envelope.iterations);
+  const pt = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: b64ToBytes(envelope.iv) }, key, b64ToBytes(envelope.ct)
+  );
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
-let DATA = null;
+/* ---------- surebet engine (mirror of scripts/surebet_engine.py) ---------- */
+function bestOddsPerOutcome(bookmakers, marketKey) {
+  const best = {};
+  for (const bk of bookmakers) {
+    const title = bk.title || bk.key || "?";
+    for (const m of (bk.markets || [])) {
+      if (m.key !== marketKey) continue;
+      for (const o of (m.outcomes || [])) {
+        if (o.name == null || typeof o.price !== "number") continue;
+        if (!(o.name in best) || o.price > best[o.name].odd) {
+          best[o.name] = { odd: o.price, bookmaker: title };
+        }
+      }
+    }
+  }
+  return best;
+}
+const MAX_ODD = 50;  // drop events with implausible outlier odds (stale/error lines)
+function computeSurebets(events, marketKey, minProfit) {
+  const out = [];
+  for (const ev of events) {
+    const bms = ev.bookmakers || [];
+    if (bms.length < 2) continue;
+    const best = bestOddsPerOutcome(bms, marketKey);
+    const names = Object.keys(best);
+    if (names.length < 2) continue;
+    if (names.some(n => best[n].odd > MAX_ODD)) continue;
+    const inv = names.reduce((s, n) => s + 1 / best[n].odd, 0);
+    if (inv >= 1) continue;
+    const profit = (1 / inv - 1) * 100;
+    if (profit < minProfit) continue;
+    const guaranteed = 1 / inv;
+    const outcomes = names.map(n => ({
+      name: n, odd: best[n].odd, bookmaker: best[n].bookmaker,
+      stake_pct: (guaranteed / best[n].odd) * 100,
+    }));
+    out.push({
+      id: (ev.id || "") + "-" + marketKey,
+      sport: ev.sport_title || ev.sport_key || "",
+      market: marketKey,
+      event: (ev.home_team && ev.away_team) ? (ev.home_team + " x " + ev.away_team) : (ev.id || "Evento"),
+      commence_time: ev.commence_time,
+      profit_pct: profit,
+      num_bookmakers: bms.length,
+      outcomes: outcomes,
+    });
+  }
+  out.sort((a, b) => b.profit_pct - a.profit_pct);
+  return out;
+}
 
+/* ---------- data fetching ---------- */
+async function fetchSportOdds(sport) {
+  const url = "https://api.the-odds-api.com/v4/sports/" + encodeURIComponent(sport) +
+    "/odds/?regions=" + encodeURIComponent(CONFIG.regions) +
+    "&markets=" + encodeURIComponent(CONFIG.markets) +
+    "&oddsFormat=decimal&apiKey=" + encodeURIComponent(CONFIG.api_key);
+  const resp = await fetch(url, { cache: "no-store" });
+  const remaining = resp.headers.get("x-requests-remaining");
+  if (remaining !== null) state.remaining = parseInt(remaining, 10);
+  if (resp.status === 422 || resp.status === 404) return [];  // sport unavailable / out of season
+  if (resp.status === 401) throw new Error("Chave de API inválida (401).");
+  if (resp.status === 429) throw new Error("Cota de requisições esgotada (429).");
+  if (!resp.ok) throw new Error("HTTP " + resp.status);
+  return await resp.json();
+}
+
+function selectedSports() {
+  return Array.from(document.querySelectorAll(".sport-cb:checked")).map(cb => cb.value);
+}
+
+async function poll() {
+  if (state.polling || !CONFIG) return;
+  if (!CONFIG.api_key) { renderDemo(); return; }
+  const sports = selectedSports();
+  if (!sports.length) { setLive(false, "sem esportes"); return; }
+  state.polling = true;
+  setLive(true, "atualizando…");
+  try {
+    const results = await Promise.all(sports.map(s =>
+      fetchSportOdds(s).catch(e => { state.lastError = e.message; return []; })
+    ));
+    state.surebets = computeSurebets(results.flat(), CONFIG.markets, 0);
+    state.updatedAt = new Date();
+    if (state.lastError) { showError(state.lastError); state.lastError = null; }
+    else hideError();
+    render();
+    setLive(document.getElementById("autoToggle").checked, "ao vivo");
+  } catch (e) {
+    showError(e.message);
+    setLive(false, "erro");
+  } finally {
+    state.polling = false;
+  }
+}
+
+/* ---------- scheduling ---------- */
+function stopTimer() { if (state.timer) { clearInterval(state.timer); state.timer = null; } }
+function startTimer() {
+  stopTimer();
+  const secs = Math.max(3, Number(document.getElementById("interval").value) || 10);
+  if (!document.getElementById("autoToggle").checked) { setLive(false, "pausado"); return; }
+  state.timer = setInterval(() => { if (!document.hidden) poll(); }, secs * 1000);
+  poll();
+}
+
+/* ---------- rendering ---------- */
 function fmtMoney(v) {
   return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
-
 function fmtDate(iso) {
   if (!iso) return "";
   const d = new Date(iso);
-  if (isNaN(d)) return iso;
-  return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  return isNaN(d) ? iso : d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 }
+function setLive(on, text) {
+  document.getElementById("liveDot").classList.toggle("on", !!on);
+  document.getElementById("liveText").textContent = text;
+}
+function showError(msg) {
+  const b = document.getElementById("errBanner");
+  b.textContent = "Aviso: " + msg;
+  b.classList.remove("hidden");
+}
+function hideError() { document.getElementById("errBanner").classList.add("hidden"); }
 
 function render() {
-  if (!DATA) return;
   const stake = Math.max(1, Number(document.getElementById("stake").value) || 100);
-  document.getElementById("statTotal").textContent = DATA.stats.total;
-  document.getElementById("statProfit").textContent = DATA.stats.best_profit_pct.toFixed(2) + "%";
-  document.getElementById("statSports").textContent = DATA.stats.num_sports;
-  document.getElementById("updatedAt").textContent = "Atualizado: " + DATA.updated_at;
-  document.getElementById("demoBanner").classList.toggle("hidden", !DATA.demo);
+  document.getElementById("statTotal").textContent = state.surebets.length;
+  const best = state.surebets.length ? state.surebets[0].profit_pct : 0;
+  document.getElementById("statProfit").textContent = best.toFixed(2) + "%";
+  document.getElementById("statRemaining").textContent = state.remaining == null ? "–" : state.remaining;
+  document.getElementById("statUpdated").textContent = state.updatedAt
+    ? state.updatedAt.toLocaleTimeString("pt-BR") : "–";
+
+  const remEl = document.getElementById("statRemaining").parentElement;
+  remEl.style.borderColor = (state.remaining != null && state.remaining < 50) ? "var(--danger)" : "var(--line)";
 
   const list = document.getElementById("list");
   list.innerHTML = "";
-  if (!DATA.surebets.length) {
-    list.innerHTML = '<div class="empty">Nenhuma surebet no momento. O painel atualiza automaticamente.</div>';
+  if (!state.surebets.length) {
+    list.innerHTML = '<div class="empty">Nenhuma surebet neste momento. As oportunidades aparecem aqui automaticamente.</div>';
     return;
   }
-
-  for (const s of DATA.surebets) {
-    const profit = (stake * s.profit_pct / 100);
+  for (const s of state.surebets) {
+    const profit = stake * s.profit_pct / 100;
     const rows = s.outcomes.map(o => {
       const bet = stake * o.stake_pct / 100;
-      return `<tr>
-        <td>${o.name}</td>
-        <td>${o.bookmaker}</td>
-        <td class="num">${o.odd.toFixed(2)}</td>
-        <td class="num">${o.stake_pct.toFixed(1)}%</td>
-        <td class="num">${fmtMoney(bet)}</td>
-      </tr>`;
+      return "<tr><td>" + o.name + "</td><td>" + o.bookmaker + "</td>" +
+        '<td class="num">' + o.odd.toFixed(2) + "</td>" +
+        '<td class="num">' + o.stake_pct.toFixed(1) + "%</td>" +
+        '<td class="num">' + fmtMoney(bet) + "</td></tr>";
     }).join("");
-
     const card = document.createElement("div");
     card.className = "card";
-    card.innerHTML = `
-      <div class="card-top">
-        <div>
-          <div class="event">${s.event}</div>
-          <div class="sub">${s.sport} &middot; ${s.market.toUpperCase()} &middot; ${fmtDate(s.commence_time)} &middot; ${s.num_bookmakers} casas</div>
-        </div>
-        <div class="profit">+${s.profit_pct.toFixed(2)}%</div>
-      </div>
-      <table>
-        <thead><tr><th>Resultado</th><th>Casa</th><th class="num">Odd</th><th class="num">Stake</th><th class="num">Apostar</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div class="sub" style="margin-top:10px">Lucro garantido: <strong style="color:var(--green)">${fmtMoney(profit)}</strong> sobre ${fmtMoney(stake)}</div>
-    `;
+    card.innerHTML =
+      '<div class="card-top"><div>' +
+        '<div class="event">' + s.event + "</div>" +
+        '<div class="sub">' + s.sport + " &middot; " + String(s.market).toUpperCase() + " &middot; " +
+          fmtDate(s.commence_time) + " &middot; " + s.num_bookmakers + " casas</div>" +
+      '</div><div class="profit">+' + s.profit_pct.toFixed(2) + "%</div></div>" +
+      "<table><thead><tr><th>Resultado</th><th>Casa</th>" +
+      '<th class="num">Odd</th><th class="num">Stake</th><th class="num">Apostar</th></tr></thead>' +
+      "<tbody>" + rows + "</tbody></table>" +
+      '<div class="sub" style="margin-top:10px">Lucro garantido: ' +
+      '<strong style="color:var(--green)">' + fmtMoney(profit) + "</strong> sobre " + fmtMoney(stake) + "</div>";
     list.appendChild(card);
   }
 }
 
-async function loadWithPassword(password) {
-  const resp = await fetch("data.enc.json", { cache: "no-store" });
-  if (!resp.ok) throw new Error("Não foi possível carregar os dados.");
-  const envelope = await resp.json();
-  DATA = await decryptPayload(envelope, password);
+function renderDemo() {
+  document.getElementById("demoBanner").classList.remove("hidden");
+  setLive(false, "demo");
+}
+
+/* ---------- auth flow ---------- */
+function buildSportsUI() {
+  const box = document.getElementById("sports");
+  box.innerHTML = "";
+  (CONFIG.sports || []).forEach(sp => {
+    const id = "cb_" + sp;
+    const label = document.createElement("label");
+    label.innerHTML = '<input type="checkbox" class="sport-cb" id="' + id + '" value="' + sp + '" checked /> ' + sp;
+    box.appendChild(label);
+  });
+  box.querySelectorAll(".sport-cb").forEach(cb => cb.addEventListener("change", () => poll()));
+}
+
+async function loadConfig(password) {
+  const resp = await fetch("config.enc.json", { cache: "no-store" });
+  if (!resp.ok) throw new Error("Não foi possível carregar a configuração.");
+  CONFIG = await decryptPayload(await resp.json(), password);
 }
 
 function showApp() {
   document.getElementById("login").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
-  render();
+  if (CONFIG.poll_seconds) document.getElementById("interval").value = CONFIG.poll_seconds;
+  if (!CONFIG.api_key) { renderDemo(); return; }
+  buildSportsUI();
+  startTimer();
 }
 
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
@@ -296,40 +378,40 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   const err = document.getElementById("loginError");
   const btn = document.getElementById("loginBtn");
   const pw = document.getElementById("password").value;
-  err.textContent = "";
-  btn.disabled = true;
-  btn.textContent = "Entrando...";
+  err.textContent = ""; btn.disabled = true; btn.textContent = "Entrando...";
   try {
-    await loadWithPassword(pw);
+    await loadConfig(pw);
     sessionStorage.setItem(STORAGE_KEY, pw);
     showApp();
   } catch (ex) {
-    err.textContent = "Senha incorreta ou dados indisponíveis.";
+    err.textContent = "Senha incorreta ou configuração indisponível.";
   } finally {
-    btn.disabled = false;
-    btn.textContent = "Entrar";
+    btn.disabled = false; btn.textContent = "Entrar";
   }
 });
 
 document.getElementById("logoutBtn").addEventListener("click", () => {
+  stopTimer();
   sessionStorage.removeItem(STORAGE_KEY);
-  DATA = null;
+  CONFIG = null; state.surebets = [];
   document.getElementById("app").classList.add("hidden");
   document.getElementById("login").classList.remove("hidden");
   document.getElementById("password").value = "";
 });
 
+document.getElementById("interval").addEventListener("change", startTimer);
+document.getElementById("autoToggle").addEventListener("change", startTimer);
+document.getElementById("refreshNow").addEventListener("click", () => poll());
 document.getElementById("stake").addEventListener("input", render);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && CONFIG && CONFIG.api_key && document.getElementById("autoToggle").checked) poll();
+});
 
 (async () => {
   const saved = sessionStorage.getItem(STORAGE_KEY);
   if (saved) {
-    try {
-      await loadWithPassword(saved);
-      showApp();
-    } catch (ex) {
-      sessionStorage.removeItem(STORAGE_KEY);
-    }
+    try { await loadConfig(saved); showApp(); }
+    catch (ex) { sessionStorage.removeItem(STORAGE_KEY); }
   }
 })();
 </script>

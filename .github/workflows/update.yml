@@ -1,11 +1,11 @@
-name: Update Surebets
+name: Deploy Surebets
 
+# Odds are fetched live in the browser (only while logged in), so there is no
+# scheduled job here — this only rebuilds/deploys the static page when the code
+# or the secrets change.
 on:
   push:
     branches: [main]
-  schedule:
-    # Every 30 minutes
-    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
